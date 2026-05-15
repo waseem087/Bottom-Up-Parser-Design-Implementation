@@ -1,0 +1,338 @@
+Grammar: input/grammar1.txt  Input: id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id $                          Shift 4
+2      0 id 4                                 $                             Reduce Factor -> id
+3      0 Factor 2                             $                             Reduce Term -> Factor
+4      0 Term 3                               $                             Reduce Expr -> Term
+5      0 Expr 1                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar1.txt  Input: id + id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + id $                     Shift 4
+2      0 id 4                                 + id $                        Reduce Factor -> id
+3      0 Factor 2                             + id $                        Reduce Term -> Factor
+4      0 Term 3                               + id $                        Reduce Expr -> Term
+5      0 Expr 1                               + id $                        Shift 5
+6      0 Expr 1 + 5                           id $                          Shift 4
+7      0 Expr 1 + 5 id 4                      $                             Reduce Factor -> id
+8      0 Expr 1 + 5 Factor 2                  $                             Reduce Term -> Factor
+9      0 Expr 1 + 5 Term 6                    $                             Reduce Expr -> Expr + Term
+10     0 Expr 1                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar1.txt  Input: id + id * id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + id * id $                Shift 4
+2      0 id 4                                 + id * id $                   Reduce Factor -> id
+3      0 Factor 2                             + id * id $                   Reduce Term -> Factor
+4      0 Term 3                               + id * id $                   Reduce Expr -> Term
+5      0 Expr 1                               + id * id $                   Shift 5
+6      0 Expr 1 + 5                           id * id $                     Shift 4
+7      0 Expr 1 + 5 id 4                      * id $                        Error: unexpected symbol '*' in state 4
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar1.txt  Input: ( id + id ) * id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      ( id + id ) * id $            Error: unexpected symbol '(' in state 0
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar1.txt  Input: id * id + id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id * id + id $                Shift 4
+2      0 id 4                                 * id + id $                   Error: unexpected symbol '*' in state 4
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar1.txt  Input: id + + id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + + id $                   Shift 4
+2      0 id 4                                 + + id $                      Reduce Factor -> id
+3      0 Factor 2                             + + id $                      Reduce Term -> Factor
+4      0 Term 3                               + + id $                      Reduce Expr -> Term
+5      0 Expr 1                               + + id $                      Shift 5
+6      0 Expr 1 + 5                           + id $                        Error: unexpected symbol '+' in state 5
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar1.txt  Input: id +
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + $                        Shift 4
+2      0 id 4                                 + $                           Reduce Factor -> id
+3      0 Factor 2                             + $                           Reduce Term -> Factor
+4      0 Term 3                               + $                           Reduce Expr -> Term
+5      0 Expr 1                               + $                           Shift 5
+6      0 Expr 1 + 5                           $                             Error: unexpected symbol '$' in state 5
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar1.txt  Input: ( id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      ( id $                        Error: unexpected symbol '(' in state 0
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar2.txt  Input: id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id $                          Shift 5
+2      0 id 5                                 $                             Reduce Factor -> id
+3      0 Factor 3                             $                             Reduce Term -> Factor
+4      0 Term 4                               $                             Reduce Expr -> Term
+5      0 Expr 2                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar2.txt  Input: id + id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + id $                     Shift 5
+2      0 id 5                                 + id $                        Reduce Factor -> id
+3      0 Factor 3                             + id $                        Reduce Term -> Factor
+4      0 Term 4                               + id $                        Reduce Expr -> Term
+5      0 Expr 2                               + id $                        Shift 11
+6      0 Expr 2 + 11                          id $                          Shift 5
+7      0 Expr 2 + 11 id 5                     $                             Reduce Factor -> id
+8      0 Expr 2 + 11 Factor 3                 $                             Reduce Term -> Factor
+9      0 Expr 2 + 11 Term 17                  $                             Reduce Expr -> Expr + Term
+10     0 Expr 2                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar2.txt  Input: id + id * id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + id * id $                Shift 5
+2      0 id 5                                 + id * id $                   Reduce Factor -> id
+3      0 Factor 3                             + id * id $                   Reduce Term -> Factor
+4      0 Term 4                               + id * id $                   Reduce Expr -> Term
+5      0 Expr 2                               + id * id $                   Shift 11
+6      0 Expr 2 + 11                          id * id $                     Shift 5
+7      0 Expr 2 + 11 id 5                     * id $                        Reduce Factor -> id
+8      0 Expr 2 + 11 Factor 3                 * id $                        Reduce Term -> Factor
+9      0 Expr 2 + 11 Term 17                  * id $                        Shift 12
+10     0 Expr 2 + 11 Term 17 * 12             id $                          Shift 5
+11     0 Expr 2 + 11 Term 17 * 12 id 5        $                             Reduce Factor -> id
+12     0 Expr 2 + 11 Term 17 * 12 Factor 18   $                             Reduce Term -> Term * Factor
+13     0 Expr 2 + 11 Term 17                  $                             Reduce Expr -> Expr + Term
+14     0 Expr 2                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar2.txt  Input: ( id + id ) * id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      ( id + id ) * id $            Shift 1
+2      0 ( 1                                  id + id ) * id $              Shift 10
+3      0 ( 1 id 10                            + id ) * id $                 Reduce Factor -> id
+4      0 ( 1 Factor 8                         + id ) * id $                 Reduce Term -> Factor
+5      0 ( 1 Term 9                           + id ) * id $                 Reduce Expr -> Term
+6      0 ( 1 Expr 7                           + id ) * id $                 Shift 15
+7      0 ( 1 Expr 7 + 15                      id ) * id $                   Shift 10
+8      0 ( 1 Expr 7 + 15 id 10                ) * id $                      Reduce Factor -> id
+9      0 ( 1 Expr 7 + 15 Factor 8             ) * id $                      Reduce Term -> Factor
+10     0 ( 1 Expr 7 + 15 Term 20              ) * id $                      Reduce Expr -> Expr + Term
+11     0 ( 1 Expr 7                           ) * id $                      Shift 14
+12     0 ( 1 Expr 7 ) 14                      * id $                        Reduce Factor -> ( Expr )
+13     0 Factor 3                             * id $                        Reduce Term -> Factor
+14     0 Term 4                               * id $                        Shift 12
+15     0 Term 4 * 12                          id $                          Shift 5
+16     0 Term 4 * 12 id 5                     $                             Reduce Factor -> id
+17     0 Term 4 * 12 Factor 18                $                             Reduce Term -> Term * Factor
+18     0 Term 4                               $                             Reduce Expr -> Term
+19     0 Expr 2                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar2.txt  Input: id * id + id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id * id + id $                Shift 5
+2      0 id 5                                 * id + id $                   Reduce Factor -> id
+3      0 Factor 3                             * id + id $                   Reduce Term -> Factor
+4      0 Term 4                               * id + id $                   Shift 12
+5      0 Term 4 * 12                          id + id $                     Shift 5
+6      0 Term 4 * 12 id 5                     + id $                        Reduce Factor -> id
+7      0 Term 4 * 12 Factor 18                + id $                        Reduce Term -> Term * Factor
+8      0 Term 4                               + id $                        Reduce Expr -> Term
+9      0 Expr 2                               + id $                        Shift 11
+10     0 Expr 2 + 11                          id $                          Shift 5
+11     0 Expr 2 + 11 id 5                     $                             Reduce Factor -> id
+12     0 Expr 2 + 11 Factor 3                 $                             Reduce Term -> Factor
+13     0 Expr 2 + 11 Term 17                  $                             Reduce Expr -> Expr + Term
+14     0 Expr 2                               $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar2.txt  Input: id + + id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + + id $                   Shift 5
+2      0 id 5                                 + + id $                      Reduce Factor -> id
+3      0 Factor 3                             + + id $                      Reduce Term -> Factor
+4      0 Term 4                               + + id $                      Reduce Expr -> Term
+5      0 Expr 2                               + + id $                      Shift 11
+6      0 Expr 2 + 11                          + id $                        Error: unexpected symbol '+' in state 11
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar2.txt  Input: id +
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id + $                        Shift 5
+2      0 id 5                                 + $                           Reduce Factor -> id
+3      0 Factor 3                             + $                           Reduce Term -> Factor
+4      0 Term 4                               + $                           Reduce Expr -> Term
+5      0 Expr 2                               + $                           Shift 11
+6      0 Expr 2 + 11                          $                             Error: unexpected symbol '$' in state 11
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar2.txt  Input: ( id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      ( id $                        Shift 1
+2      0 ( 1                                  id $                          Shift 10
+3      0 ( 1 id 10                            $                             Error: unexpected symbol '$' in state 10
+----------------------------------------------------------------------------------------------------
+Result: String REJECTED (syntax error).
+
+
+Grammar: input/grammar3.txt  Input: id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id $                          Shift 5
+2      0 id 5                                 $                             Reduce L -> id
+3      0 L 2                                  $                             Reduce R -> L
+4      0 R 3                                  $                             Reduce Start -> R
+5      0 Start 4                              $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar3.txt  Input: * id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      * id $                        Shift 1
+2      0 * 1                                  id $                          Shift 5
+3      0 * 1 id 5                             $                             Reduce L -> id
+4      0 * 1 L 6                              $                             Reduce R -> L
+5      0 * 1 R 7                              $                             Reduce L -> * R
+6      0 L 2                                  $                             Reduce R -> L
+7      0 R 3                                  $                             Reduce Start -> R
+8      0 Start 4                              $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar3.txt  Input: id = id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id = id $                     Shift 5
+2      0 id 5                                 = id $                        Reduce L -> id
+3      0 L 2                                  = id $                        Shift 8
+4      0 L 2 = 8                              id $                          Shift 12
+5      0 L 2 = 8 id 12                        $                             Reduce L -> id
+6      0 L 2 = 8 L 10                         $                             Reduce R -> L
+7      0 L 2 = 8 R 11                         $                             Reduce Start -> L = R
+8      0 Start 4                              $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar3.txt  Input: * id = id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      * id = id $                   Shift 1
+2      0 * 1                                  id = id $                     Shift 5
+3      0 * 1 id 5                             = id $                        Reduce L -> id
+4      0 * 1 L 6                              = id $                        Reduce R -> L
+5      0 * 1 R 7                              = id $                        Reduce L -> * R
+6      0 L 2                                  = id $                        Shift 8
+7      0 L 2 = 8                              id $                          Shift 12
+8      0 L 2 = 8 id 12                        $                             Reduce L -> id
+9      0 L 2 = 8 L 10                         $                             Reduce R -> L
+10     0 L 2 = 8 R 11                         $                             Reduce Start -> L = R
+11     0 Start 4                              $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar3.txt  Input: id = * id
+
+Step  Stack                                   Input                         Action
+----------------------------------------------------------------------------------------------------
+1      0                                      id = * id $                   Shift 5
+2      0 id 5                                 = * id $                      Reduce L -> id
+3      0 L 2                                  = * id $                      Shift 8
+4      0 L 2 = 8                              * id $                        Shift 9
+5      0 L 2 = 8 * 9                          id $                          Shift 12
+6      0 L 2 = 8 * 9 id 12                    $                             Reduce L -> id
+7      0 L 2 = 8 * 9 L 10                     $                             Reduce R -> L
+8      0 L 2 = 8 * 9 R 13                     $                             Reduce L -> * R
+9      0 L 2 = 8 L 10                         $                             Reduce R -> L
+10     0 L 2 = 8 R 11                         $                             Reduce Start -> L = R
+11     0 Start 4                              $                             Accept
+----------------------------------------------------------------------------------------------------
+Result: String ACCEPTED!
+
+
+Grammar: input/grammar_with_conflict.txt  Input: other
+  (LR(1) table has conflicts)
+
+Grammar: input/grammar_with_conflict.txt  Input: if id then other
+  (LR(1) table has conflicts)
+
+Grammar: input/grammar_with_conflict.txt  Input: if id then other else other
+  (LR(1) table has conflicts)
+
+Grammar: input/grammar_with_conflict.txt  Input: if id then if id then other else other
+  (LR(1) table has conflicts)
+

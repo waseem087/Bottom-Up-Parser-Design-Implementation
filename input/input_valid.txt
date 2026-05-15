@@ -1,0 +1,10 @@
+# Valid input strings for expression grammars
+id
+id + id
+id + id * id
+( id + id ) * id
+id * id + id
+( id )
+id + id + id
+( ( id ) )
+id * ( id + id )

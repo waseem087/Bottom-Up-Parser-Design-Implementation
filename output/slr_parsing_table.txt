@@ -1,0 +1,81 @@
+File: input/grammar1.txt
+=== SLR(1) Parsing Table ===
+States: 7
+State   | +         id        $         | Expr      Factor    Term      
+--------+-------------------------------+-------------------------------
+I0      |           s4                  | 1         2         3         
+I1      | s5                  acc       |                               
+I2      | r3                  r3        |                               
+I3      | r2                  r2        |                               
+I4      | r4                  r4        |                               
+I5      |           s4                  |           2         6         
+I6      | r1                  r1        |                               
+
+No conflicts detected. Grammar is SLR(1).
+
+
+File: input/grammar2.txt
+=== SLR(1) Parsing Table ===
+States: 12
+State   | (         )         *         +         id        $         | Expr      Factor    Term      
+--------+-------------------------------------------------------------+-------------------------------
+I0      | s1                                      s5                  | 2         3         4         
+I1      | s1                                      s5                  | 6         3         4         
+I2      |                               s7                  acc       |                               
+I3      |           r4        r4        r4                  r4        |                               
+I4      |           r2        s8        r2                  r2        |                               
+I5      |           r6        r6        r6                  r6        |                               
+I6      |           s9                  s7                            |                               
+I7      | s1                                      s5                  |           3         10        
+I8      | s1                                      s5                  |           11                  
+I9      |           r5        r5        r5                  r5        |                               
+I10     |           r1        s8        r1                  r1        |                               
+I11     |           r3        r3        r3                  r3        |                               
+
+No conflicts detected. Grammar is SLR(1).
+
+
+File: input/grammar3.txt
+=== SLR(1) Parsing Table ===
+States: 10
+WARNING: Grammar is NOT SLR(1)! Conflicts detected.
+State   | *         =         id        $         | L         R         Start     
+--------+-----------------------------------------+-------------------------------
+I0      | s1                  s5                  | 2         3         4         
+I1      | s1                  s5                  | 6         7                   
+I2      |           s8                  r5        |                               
+I3      |                               r2        |                               
+I4      |                               acc       |                               
+I5      |           r4                  r4        |                               
+I6      |           r5                  r5        |                               
+I7      |           r3                  r3        |                               
+I8      | s1                  s5                  | 6         9                   
+I9      |                               r1        |                               
+
+=== Conflicts in SLR(1) Table ===
+Total conflicts: 1
+  1. Shift/Reduce conflict in state 2 on symbol '=': s8 vs r5
+
+
+File: input/grammar_with_conflict.txt
+=== SLR(1) Parsing Table ===
+States: 10
+WARNING: Grammar is NOT SLR(1)! Conflicts detected.
+State   | else      id        if        other     then      $         | Expr      Stmt      
+--------+-------------------------------------------------------------+---------------------
+I0      |                     s2        s3                            |           1         
+I1      |                                                   acc       |                     
+I2      |           s5                                                | 4                   
+I3      | r3                                                r3        |                     
+I4      |                                         s6                  |                     
+I5      |                                         r4                  |                     
+I6      |                     s2        s3                            |           7         
+I7      | s8                                                r1        |                     
+I8      |                     s2        s3                            |           9         
+I9      | r2                                                r2        |                     
+
+=== Conflicts in SLR(1) Table ===
+Total conflicts: 1
+  1. Shift/Reduce conflict in state 7 on symbol 'else': r1 vs s8
+
+

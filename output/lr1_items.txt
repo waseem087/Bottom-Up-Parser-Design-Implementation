@@ -1,0 +1,424 @@
+File: input/grammar1.txt
+=== Canonical Collection of LR(1) Items ===
+Total States: 7
+
+I0:
+  [ExprPrime -> • Expr , $]
+  [Expr -> • Expr + Term , $]
+  [Expr -> • Expr + Term , +]
+  [Expr -> • Term , $]
+  [Expr -> • Term , +]
+  [Term -> • Factor , $]
+  [Term -> • Factor , +]
+  [Factor -> • id , $]
+  [Factor -> • id , +]
+
+I1:
+  [ExprPrime -> Expr • , $]
+  [Expr -> Expr • + Term , $]
+  [Expr -> Expr • + Term , +]
+
+I2:
+  [Term -> Factor • , $]
+  [Term -> Factor • , +]
+
+I3:
+  [Expr -> Term • , $]
+  [Expr -> Term • , +]
+
+I4:
+  [Factor -> id • , $]
+  [Factor -> id • , +]
+
+I5:
+  [Expr -> Expr + • Term , $]
+  [Expr -> Expr + • Term , +]
+  [Term -> • Factor , $]
+  [Term -> • Factor , +]
+  [Factor -> • id , $]
+  [Factor -> • id , +]
+
+I6:
+  [Expr -> Expr + Term • , $]
+  [Expr -> Expr + Term • , +]
+
+
+File: input/grammar2.txt
+=== Canonical Collection of LR(1) Items ===
+Total States: 22
+
+I0:
+  [ExprPrime -> • Expr , $]
+  [Expr -> • Expr + Term , $]
+  [Expr -> • Expr + Term , +]
+  [Expr -> • Term , $]
+  [Expr -> • Term , +]
+  [Term -> • Term * Factor , $]
+  [Term -> • Term * Factor , *]
+  [Term -> • Term * Factor , +]
+  [Term -> • Factor , $]
+  [Term -> • Factor , *]
+  [Term -> • Factor , +]
+  [Factor -> • ( Expr ) , $]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> • id , $]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I1:
+  [Expr -> • Expr + Term , )]
+  [Expr -> • Expr + Term , +]
+  [Expr -> • Term , )]
+  [Expr -> • Term , +]
+  [Term -> • Term * Factor , )]
+  [Term -> • Term * Factor , *]
+  [Term -> • Term * Factor , +]
+  [Term -> • Factor , )]
+  [Term -> • Factor , *]
+  [Term -> • Factor , +]
+  [Factor -> • ( Expr ) , )]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> ( • Expr ) , $]
+  [Factor -> ( • Expr ) , *]
+  [Factor -> ( • Expr ) , +]
+  [Factor -> • id , )]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I2:
+  [ExprPrime -> Expr • , $]
+  [Expr -> Expr • + Term , $]
+  [Expr -> Expr • + Term , +]
+
+I3:
+  [Term -> Factor • , $]
+  [Term -> Factor • , *]
+  [Term -> Factor • , +]
+
+I4:
+  [Expr -> Term • , $]
+  [Expr -> Term • , +]
+  [Term -> Term • * Factor , $]
+  [Term -> Term • * Factor , *]
+  [Term -> Term • * Factor , +]
+
+I5:
+  [Factor -> id • , $]
+  [Factor -> id • , *]
+  [Factor -> id • , +]
+
+I6:
+  [Expr -> • Expr + Term , )]
+  [Expr -> • Expr + Term , +]
+  [Expr -> • Term , )]
+  [Expr -> • Term , +]
+  [Term -> • Term * Factor , )]
+  [Term -> • Term * Factor , *]
+  [Term -> • Term * Factor , +]
+  [Term -> • Factor , )]
+  [Term -> • Factor , *]
+  [Term -> • Factor , +]
+  [Factor -> • ( Expr ) , )]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> ( • Expr ) , )]
+  [Factor -> ( • Expr ) , *]
+  [Factor -> ( • Expr ) , +]
+  [Factor -> • id , )]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I7:
+  [Expr -> Expr • + Term , )]
+  [Expr -> Expr • + Term , +]
+  [Factor -> ( Expr • ) , $]
+  [Factor -> ( Expr • ) , *]
+  [Factor -> ( Expr • ) , +]
+
+I8:
+  [Term -> Factor • , )]
+  [Term -> Factor • , *]
+  [Term -> Factor • , +]
+
+I9:
+  [Expr -> Term • , )]
+  [Expr -> Term • , +]
+  [Term -> Term • * Factor , )]
+  [Term -> Term • * Factor , *]
+  [Term -> Term • * Factor , +]
+
+I10:
+  [Factor -> id • , )]
+  [Factor -> id • , *]
+  [Factor -> id • , +]
+
+I11:
+  [Expr -> Expr + • Term , $]
+  [Expr -> Expr + • Term , +]
+  [Term -> • Term * Factor , $]
+  [Term -> • Term * Factor , *]
+  [Term -> • Term * Factor , +]
+  [Term -> • Factor , $]
+  [Term -> • Factor , *]
+  [Term -> • Factor , +]
+  [Factor -> • ( Expr ) , $]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> • id , $]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I12:
+  [Term -> Term * • Factor , $]
+  [Term -> Term * • Factor , *]
+  [Term -> Term * • Factor , +]
+  [Factor -> • ( Expr ) , $]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> • id , $]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I13:
+  [Expr -> Expr • + Term , )]
+  [Expr -> Expr • + Term , +]
+  [Factor -> ( Expr • ) , )]
+  [Factor -> ( Expr • ) , *]
+  [Factor -> ( Expr • ) , +]
+
+I14:
+  [Factor -> ( Expr ) • , $]
+  [Factor -> ( Expr ) • , *]
+  [Factor -> ( Expr ) • , +]
+
+I15:
+  [Expr -> Expr + • Term , )]
+  [Expr -> Expr + • Term , +]
+  [Term -> • Term * Factor , )]
+  [Term -> • Term * Factor , *]
+  [Term -> • Term * Factor , +]
+  [Term -> • Factor , )]
+  [Term -> • Factor , *]
+  [Term -> • Factor , +]
+  [Factor -> • ( Expr ) , )]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> • id , )]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I16:
+  [Term -> Term * • Factor , )]
+  [Term -> Term * • Factor , *]
+  [Term -> Term * • Factor , +]
+  [Factor -> • ( Expr ) , )]
+  [Factor -> • ( Expr ) , *]
+  [Factor -> • ( Expr ) , +]
+  [Factor -> • id , )]
+  [Factor -> • id , *]
+  [Factor -> • id , +]
+
+I17:
+  [Expr -> Expr + Term • , $]
+  [Expr -> Expr + Term • , +]
+  [Term -> Term • * Factor , $]
+  [Term -> Term • * Factor , *]
+  [Term -> Term • * Factor , +]
+
+I18:
+  [Term -> Term * Factor • , $]
+  [Term -> Term * Factor • , *]
+  [Term -> Term * Factor • , +]
+
+I19:
+  [Factor -> ( Expr ) • , )]
+  [Factor -> ( Expr ) • , *]
+  [Factor -> ( Expr ) • , +]
+
+I20:
+  [Expr -> Expr + Term • , )]
+  [Expr -> Expr + Term • , +]
+  [Term -> Term • * Factor , )]
+  [Term -> Term • * Factor , *]
+  [Term -> Term • * Factor , +]
+
+I21:
+  [Term -> Term * Factor • , )]
+  [Term -> Term * Factor • , *]
+  [Term -> Term * Factor • , +]
+
+
+File: input/grammar3.txt
+=== Canonical Collection of LR(1) Items ===
+Total States: 14
+
+I0:
+  [StartPrime -> • Start , $]
+  [Start -> • L = R , $]
+  [Start -> • R , $]
+  [L -> • * R , $]
+  [L -> • * R , =]
+  [L -> • id , $]
+  [L -> • id , =]
+  [R -> • L , $]
+
+I1:
+  [L -> • * R , $]
+  [L -> • * R , =]
+  [L -> * • R , $]
+  [L -> * • R , =]
+  [L -> • id , $]
+  [L -> • id , =]
+  [R -> • L , $]
+  [R -> • L , =]
+
+I2:
+  [Start -> L • = R , $]
+  [R -> L • , $]
+
+I3:
+  [Start -> R • , $]
+
+I4:
+  [StartPrime -> Start • , $]
+
+I5:
+  [L -> id • , $]
+  [L -> id • , =]
+
+I6:
+  [R -> L • , $]
+  [R -> L • , =]
+
+I7:
+  [L -> * R • , $]
+  [L -> * R • , =]
+
+I8:
+  [Start -> L = • R , $]
+  [L -> • * R , $]
+  [L -> • id , $]
+  [R -> • L , $]
+
+I9:
+  [L -> • * R , $]
+  [L -> * • R , $]
+  [L -> • id , $]
+  [R -> • L , $]
+
+I10:
+  [R -> L • , $]
+
+I11:
+  [Start -> L = R • , $]
+
+I12:
+  [L -> id • , $]
+
+I13:
+  [L -> * R • , $]
+
+
+File: input/grammar_with_conflict.txt
+=== Canonical Collection of LR(1) Items ===
+Total States: 17
+
+I0:
+  [StmtPrime -> • Stmt , $]
+  [Stmt -> • if Expr then Stmt , $]
+  [Stmt -> • if Expr then Stmt else Stmt , $]
+  [Stmt -> • other , $]
+
+I1:
+  [StmtPrime -> Stmt • , $]
+
+I2:
+  [Stmt -> if • Expr then Stmt , $]
+  [Stmt -> if • Expr then Stmt else Stmt , $]
+  [Expr -> • id , then]
+
+I3:
+  [Stmt -> other • , $]
+
+I4:
+  [Stmt -> if Expr • then Stmt , $]
+  [Stmt -> if Expr • then Stmt else Stmt , $]
+
+I5:
+  [Expr -> id • , then]
+
+I6:
+  [Stmt -> • if Expr then Stmt , $]
+  [Stmt -> • if Expr then Stmt , else]
+  [Stmt -> if Expr then • Stmt , $]
+  [Stmt -> • if Expr then Stmt else Stmt , $]
+  [Stmt -> • if Expr then Stmt else Stmt , else]
+  [Stmt -> if Expr then • Stmt else Stmt , $]
+  [Stmt -> • other , $]
+  [Stmt -> • other , else]
+
+I7:
+  [Stmt -> if Expr then Stmt • , $]
+  [Stmt -> if Expr then Stmt • else Stmt , $]
+
+I8:
+  [Stmt -> if • Expr then Stmt , $]
+  [Stmt -> if • Expr then Stmt , else]
+  [Stmt -> if • Expr then Stmt else Stmt , $]
+  [Stmt -> if • Expr then Stmt else Stmt , else]
+  [Expr -> • id , then]
+
+I9:
+  [Stmt -> other • , $]
+  [Stmt -> other • , else]
+
+I10:
+  [Stmt -> • if Expr then Stmt , $]
+  [Stmt -> • if Expr then Stmt else Stmt , $]
+  [Stmt -> if Expr then Stmt else • Stmt , $]
+  [Stmt -> • other , $]
+
+I11:
+  [Stmt -> if Expr • then Stmt , $]
+  [Stmt -> if Expr • then Stmt , else]
+  [Stmt -> if Expr • then Stmt else Stmt , $]
+  [Stmt -> if Expr • then Stmt else Stmt , else]
+
+I12:
+  [Stmt -> if Expr then Stmt else Stmt • , $]
+
+I13:
+  [Stmt -> • if Expr then Stmt , $]
+  [Stmt -> • if Expr then Stmt , else]
+  [Stmt -> if Expr then • Stmt , $]
+  [Stmt -> if Expr then • Stmt , else]
+  [Stmt -> • if Expr then Stmt else Stmt , $]
+  [Stmt -> • if Expr then Stmt else Stmt , else]
+  [Stmt -> if Expr then • Stmt else Stmt , $]
+  [Stmt -> if Expr then • Stmt else Stmt , else]
+  [Stmt -> • other , $]
+  [Stmt -> • other , else]
+
+I14:
+  [Stmt -> if Expr then Stmt • , $]
+  [Stmt -> if Expr then Stmt • , else]
+  [Stmt -> if Expr then Stmt • else Stmt , $]
+  [Stmt -> if Expr then Stmt • else Stmt , else]
+
+I15:
+  [Stmt -> • if Expr then Stmt , $]
+  [Stmt -> • if Expr then Stmt , else]
+  [Stmt -> • if Expr then Stmt else Stmt , $]
+  [Stmt -> • if Expr then Stmt else Stmt , else]
+  [Stmt -> if Expr then Stmt else • Stmt , $]
+  [Stmt -> if Expr then Stmt else • Stmt , else]
+  [Stmt -> • other , $]
+  [Stmt -> • other , else]
+
+I16:
+  [Stmt -> if Expr then Stmt else Stmt • , $]
+  [Stmt -> if Expr then Stmt else Stmt • , else]
+
+

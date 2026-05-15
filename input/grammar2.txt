@@ -1,0 +1,4 @@
+# Test Grammar 2: Expression with Multiplication
+Expr -> Expr + Term | Term
+Term -> Term * Factor | Factor
+Factor -> ( Expr ) | id

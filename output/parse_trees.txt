@@ -1,0 +1,235 @@
+Grammar: input/grammar1.txt  Input: id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar1.txt  Input: id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar1.txt  Input: id + id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar1.txt  Input: id + id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id + id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id + id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id + id * id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        |-- Term
+        |   +-- Factor
+        |       +-- "id"
+        |-- "*"
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id + id * id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        |-- Term
+        |   +-- Factor
+        |       +-- "id"
+        |-- "*"
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: ( id + id ) * id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    +-- Term
+        |-- Term
+        |   +-- Factor
+        |       |-- "("
+        |       |-- Expr
+        |       |   |-- Expr
+        |       |   |   +-- Term
+        |       |   |       +-- Factor
+        |       |   |           +-- "id"
+        |       |   |-- "+"
+        |       |   +-- Term
+        |       |       +-- Factor
+        |       |           +-- "id"
+        |       +-- ")"
+        |-- "*"
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: ( id + id ) * id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    +-- Term
+        |-- Term
+        |   +-- Factor
+        |       |-- "("
+        |       |-- Expr
+        |       |   |-- Expr
+        |       |   |   +-- Term
+        |       |   |       +-- Factor
+        |       |   |           +-- "id"
+        |       |   |-- "+"
+        |       |   +-- Term
+        |       |       +-- Factor
+        |       |           +-- "id"
+        |       +-- ")"
+        |-- "*"
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id * id + id  Parser: SLR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       |-- Term
+    |       |   +-- Factor
+    |       |       +-- "id"
+    |       |-- "*"
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar2.txt  Input: id * id + id  Parser: LR(1)
+=== Parse Tree ===
+Expr
+    |-- Expr
+    |   +-- Term
+    |       |-- Term
+    |       |   +-- Factor
+    |       |       +-- "id"
+    |       |-- "*"
+    |       +-- Factor
+    |           +-- "id"
+    |-- "+"
+    +-- Term
+        +-- Factor
+            +-- "id"
+
+Grammar: input/grammar3.txt  Input: id  Parser: LR(1)
+=== Parse Tree ===
+Start
+    +-- R
+        +-- L
+            +-- "id"
+
+Grammar: input/grammar3.txt  Input: * id  Parser: LR(1)
+=== Parse Tree ===
+Start
+    +-- R
+        +-- L
+            |-- "*"
+            +-- R
+                +-- L
+                    +-- "id"
+
+Grammar: input/grammar3.txt  Input: id = id  Parser: LR(1)
+=== Parse Tree ===
+Start
+    |-- L
+    |   +-- "id"
+    |-- "="
+    +-- R
+        +-- L
+            +-- "id"
+
+Grammar: input/grammar3.txt  Input: * id = id  Parser: LR(1)
+=== Parse Tree ===
+Start
+    |-- L
+    |   |-- "*"
+    |   +-- R
+    |       +-- L
+    |           +-- "id"
+    |-- "="
+    +-- R
+        +-- L
+            +-- "id"
+
+Grammar: input/grammar3.txt  Input: id = * id  Parser: LR(1)
+=== Parse Tree ===
+Start
+    |-- L
+    |   +-- "id"
+    |-- "="
+    +-- R
+        +-- L
+            |-- "*"
+            +-- R
+                +-- L
+                    +-- "id"
+

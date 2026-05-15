@@ -1,0 +1,20 @@
+File: input/grammar1.txt
+SLR(1) States: 7  LR(1) States: 7
+SLR(1) Conflicts: 0  LR(1) Conflicts: 0
+SLR(1) Valid: Yes  LR(1) Valid: Yes
+
+File: input/grammar2.txt
+SLR(1) States: 12  LR(1) States: 22
+SLR(1) Conflicts: 0  LR(1) Conflicts: 0
+SLR(1) Valid: Yes  LR(1) Valid: Yes
+
+File: input/grammar3.txt
+SLR(1) States: 10  LR(1) States: 14
+SLR(1) Conflicts: 1  LR(1) Conflicts: 0
+SLR(1) Valid: No  LR(1) Valid: Yes
+
+File: input/grammar_with_conflict.txt
+SLR(1) States: 10  LR(1) States: 17
+SLR(1) Conflicts: 1  LR(1) Conflicts: 1
+SLR(1) Valid: No  LR(1) Valid: No
+

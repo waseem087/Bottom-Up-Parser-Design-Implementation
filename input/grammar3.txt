@@ -1,0 +1,5 @@
+# Test Grammar 3: Classic SLR(1) Conflict Example
+# This grammar is LR(1) but NOT SLR(1)
+Start -> L = R | R
+L -> * R | id
+R -> L

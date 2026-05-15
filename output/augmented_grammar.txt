@@ -1,0 +1,101 @@
+File: input/grammar1.txt
+=== Grammar ===
+  (0) ExprPrime -> Expr
+  (1) Expr -> Expr + Term
+  (2) Expr -> Term
+  (3) Term -> Factor
+  (4) Factor -> id
+
+Terminals: { $ + id }
+Non-Terminals: { Expr ExprPrime Factor Term }
+Start Symbol: ExprPrime
+
+=== FIRST Sets ===
+  FIRST(Expr) = { id }
+  FIRST(ExprPrime) = { id }
+  FIRST(Factor) = { id }
+  FIRST(Term) = { id }
+
+=== FOLLOW Sets ===
+  FOLLOW(Expr) = { $ + }
+  FOLLOW(ExprPrime) = { $ }
+  FOLLOW(Factor) = { $ + }
+  FOLLOW(Term) = { $ + }
+
+
+File: input/grammar2.txt
+=== Grammar ===
+  (0) ExprPrime -> Expr
+  (1) Expr -> Expr + Term
+  (2) Expr -> Term
+  (3) Term -> Term * Factor
+  (4) Term -> Factor
+  (5) Factor -> ( Expr )
+  (6) Factor -> id
+
+Terminals: { $ ( ) * + id }
+Non-Terminals: { Expr ExprPrime Factor Term }
+Start Symbol: ExprPrime
+
+=== FIRST Sets ===
+  FIRST(Expr) = { ( id }
+  FIRST(ExprPrime) = { ( id }
+  FIRST(Factor) = { ( id }
+  FIRST(Term) = { ( id }
+
+=== FOLLOW Sets ===
+  FOLLOW(Expr) = { $ ) + }
+  FOLLOW(ExprPrime) = { $ }
+  FOLLOW(Factor) = { $ ) * + }
+  FOLLOW(Term) = { $ ) * + }
+
+
+File: input/grammar3.txt
+=== Grammar ===
+  (0) StartPrime -> Start
+  (1) Start -> L = R
+  (2) Start -> R
+  (3) L -> * R
+  (4) L -> id
+  (5) R -> L
+
+Terminals: { $ * = id }
+Non-Terminals: { L R Start StartPrime }
+Start Symbol: StartPrime
+
+=== FIRST Sets ===
+  FIRST(L) = { * id }
+  FIRST(R) = { * id }
+  FIRST(Start) = { * id }
+  FIRST(StartPrime) = { * id }
+
+=== FOLLOW Sets ===
+  FOLLOW(L) = { $ = }
+  FOLLOW(R) = { $ = }
+  FOLLOW(Start) = { $ }
+  FOLLOW(StartPrime) = { $ }
+
+
+File: input/grammar_with_conflict.txt
+=== Grammar ===
+  (0) StmtPrime -> Stmt
+  (1) Stmt -> if Expr then Stmt
+  (2) Stmt -> if Expr then Stmt else Stmt
+  (3) Stmt -> other
+  (4) Expr -> id
+
+Terminals: { $ else id if other then }
+Non-Terminals: { Expr Stmt StmtPrime }
+Start Symbol: StmtPrime
+
+=== FIRST Sets ===
+  FIRST(Expr) = { id }
+  FIRST(Stmt) = { if other }
+  FIRST(StmtPrime) = { if other }
+
+=== FOLLOW Sets ===
+  FOLLOW(Expr) = { then }
+  FOLLOW(Stmt) = { $ else }
+  FOLLOW(StmtPrime) = { $ }
+
+

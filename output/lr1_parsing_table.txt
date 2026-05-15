@@ -1,0 +1,99 @@
+File: input/grammar1.txt
+=== LR(1) Parsing Table ===
+States: 7
+State   | +         id        $         | Expr      Factor    Term      
+--------+-------------------------------+-------------------------------
+I0      |           s4                  | 1         2         3         
+I1      | s5                  acc       |                               
+I2      | r3                  r3        |                               
+I3      | r2                  r2        |                               
+I4      | r4                  r4        |                               
+I5      |           s4                  |           2         6         
+I6      | r1                  r1        |                               
+
+No conflicts detected. Grammar is LR(1).
+
+
+File: input/grammar2.txt
+=== LR(1) Parsing Table ===
+States: 22
+State   | (         )         *         +         id        $         | Expr      Factor    Term      
+--------+-------------------------------------------------------------+-------------------------------
+I0      | s1                                      s5                  | 2         3         4         
+I1      | s6                                      s10                 | 7         8         9         
+I2      |                               s11                 acc       |                               
+I3      |                     r4        r4                  r4        |                               
+I4      |                     s12       r2                  r2        |                               
+I5      |                     r6        r6                  r6        |                               
+I6      | s6                                      s10                 | 13        8         9         
+I7      |           s14                 s15                           |                               
+I8      |           r4        r4        r4                            |                               
+I9      |           r2        s16       r2                            |                               
+I10     |           r6        r6        r6                            |                               
+I11     | s1                                      s5                  |           3         17        
+I12     | s1                                      s5                  |           18                  
+I13     |           s19                 s15                           |                               
+I14     |                     r5        r5                  r5        |                               
+I15     | s6                                      s10                 |           8         20        
+I16     | s6                                      s10                 |           21                  
+I17     |                     s12       r1                  r1        |                               
+I18     |                     r3        r3                  r3        |                               
+I19     |           r5        r5        r5                            |                               
+I20     |           r1        s16       r1                            |                               
+I21     |           r3        r3        r3                            |                               
+
+No conflicts detected. Grammar is LR(1).
+
+
+File: input/grammar3.txt
+=== LR(1) Parsing Table ===
+States: 14
+State   | *         =         id        $         | L         R         Start     
+--------+-----------------------------------------+-------------------------------
+I0      | s1                  s5                  | 2         3         4         
+I1      | s1                  s5                  | 6         7                   
+I2      |           s8                  r5        |                               
+I3      |                               r2        |                               
+I4      |                               acc       |                               
+I5      |           r4                  r4        |                               
+I6      |           r5                  r5        |                               
+I7      |           r3                  r3        |                               
+I8      | s9                  s12                 | 10        11                  
+I9      | s9                  s12                 | 10        13                  
+I10     |                               r5        |                               
+I11     |                               r1        |                               
+I12     |                               r4        |                               
+I13     |                               r3        |                               
+
+No conflicts detected. Grammar is LR(1).
+
+
+File: input/grammar_with_conflict.txt
+=== LR(1) Parsing Table ===
+States: 17
+WARNING: Grammar is NOT LR(1)! Conflicts detected.
+State   | else      id        if        other     then      $         | Expr      Stmt      
+--------+-------------------------------------------------------------+---------------------
+I0      |                     s2        s3                            |           1         
+I1      |                                                   acc       |                     
+I2      |           s5                                                | 4                   
+I3      |                                                   r3        |                     
+I4      |                                         s6                  |                     
+I5      |                                         r4                  |                     
+I6      |                     s8        s9                            |           7         
+I7      | s10                                               r1        |                     
+I8      |           s5                                                | 11                  
+I9      | r3                                                r3        |                     
+I10     |                     s2        s3                            |           12        
+I11     |                                         s13                 |                     
+I12     |                                                   r2        |                     
+I13     |                     s8        s9                            |           14        
+I14     | s15                                               r1        |                     
+I15     |                     s8        s9                            |           16        
+I16     | r2                                                r2        |                     
+
+=== Conflicts in LR(1) Table ===
+Total conflicts: 1
+  1. Shift/Reduce conflict in state 14 on symbol 'else': r1 vs s15
+
+

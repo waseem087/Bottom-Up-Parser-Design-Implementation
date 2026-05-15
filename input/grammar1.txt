@@ -1,0 +1,4 @@
+# Test Grammar 1: Simple Expression (no multiplication)
+Expr -> Expr + Term | Term
+Term -> Factor
+Factor -> id
